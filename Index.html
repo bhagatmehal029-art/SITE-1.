@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyayamshala Gym - Unleash Your Inner Beast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 100px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0b0b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff0033;
+            border-radius: 4px;
+        }
+
+        /* Navbar Styling */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(11, 11, 11, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 0, 51, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ff0033;
+            text-shadow: 0 0 10px #ff0033;
+        }
+
+        .cta-nav {
+            background: #ff0033;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 0, 51, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-nav:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #ff0033;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle, rgba(255,0,51,0.1) 0%, rgba(11,11,11,1) 70%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .rating-badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid #ff0033;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating-badge i {
+            color: #ffcc00;
+        }
+
+        .btn-main {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #ff0033;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 10px rgba(255, 0, 51, 0.2);
+        }
+
+        .btn-main:hover {
+            background: #ff0033;
+            box-shadow: 0 0 30px #ff0033;
+            transform: translateY(-3px);
+        }
+
+        /* Info Features Section */
+        .features {
+            padding: 80px 5%;
+            background: #111;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #161616;
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #ff0033;
+            transform: translateY(-10px);
+            background: linear-gradient(145deg, #161616, #1f050a);
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            color: #ff0033;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: #ff0033;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.02);
+            border-left: 4px solid #ff0033;
+            padding: 30px;
+            border-radius: 0 15px 15px 0;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.02);
+        }
+
+        .stars {
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #dddddd;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: #ff0033;
+        }
+
+        /* Location & Footer Section */
+        footer {
+            background: #070707;
+            padding: 60px 5% 30px 5%;
+            border-top: 1px solid rgba(255, 0, 51, 0.2);
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .footer-info h3 {
+            color: #ff0033;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+        }
+
+        .footer-info p {
+            color: #aaa;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .footer-info i {
+            color: #ff0033;
+            margin-right: 10px;
+        }
+
+        .footer-bottom {
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+        }
+
+        /* Mobile Optimization overrides */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VYAYAM<span>SHALA</span></div>
+        <a href="tel:08851176673" class="cta-nav"><i class="fa-solid fa-phone"></i> Call Now</a>
+    </nav>
+
+    <section class="hero">
+        <div class="rating-badge" data-aos="fade-down" data-aos-duration="1000">
+            <i class="fa-solid fa-star"></i> <span><strong>4.9</strong> (123 Google Reviews)</span>
+        </div>
+        <h1 data-aos="zoom-in" data-aos-duration="1200">Vyayamshala Gym</h1>
+        <p data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">Experience premium strength training, weight loss programs, and professional body transformation setups in Ghaziabad.</p>
+        <div data-aos="fade-up" data-aos-delay="600" data-aos-duration="1000">
+            <a href="https://wa.me/918851176673" target="_blank" class="btn-main"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-dumbbell"></i>
+            <h3>Modern Equipment</h3>
+            <p>Featuring a wide variety of advanced heavy weights and modern mechanics to target every muscle group perfectly.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-user-ninja"></i>
+            <h3>Expert Trainers</h3>
+            <p>Highly supportive, motivating, and caring fitness professionals dedicated entirely to your transformation path.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h3>Positive Vibes</h3>
+            <p>A clean, well-maintained environment loaded with positive energy, good crowds, and an active community.</p>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <h2 class="section-title" data-aos="fade-right">What <span>People Say</span></h2>
+        <div class="reviews-container">
+            <div class="review-card" data-aos="flip-left" data-aos-duration="1000">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="review-text">"Good equipment with trainer, ambience is very well maintained."</p>
+                <p class="reviewer-name">- Google Local Guide</p>
+            </div>
+            <div class="review-card" data-aos="flip-left" data-aos-delay="200" data-aos-duration="1000">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="review-text">"Heavy weights good crowd positive vibes"</p>
+                <p class="reviewer-name">- Gym Member Review</p>
+            </div>
+            <div class="review-card" data-aos="flip-left" data-aos-delay="400" data-aos-duration="1000">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="review-text">"Polite nature of Owner and staff specially Himanshu."</p>
+                <p class="reviewer-name">- Verified Guest</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info" data-aos="fade-up">
+                <h3>Our Hours</h3>
+                <p><i class="fa-solid fa-clock"></i> Open Daily until 10:00 PM</p>
+                <p><i class="fa-solid fa-calendar-day"></i> Special Sunday Operating Slots Available</p>
+                <p>Reasonable membership fees with absolute premium access.</p>
+            </div>
+            <div class="footer-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Find Us</h3>
+                <p><i class="fa-solid fa-location-dot"></i> A-336, Indrapuri Rd, Block A, Indrapuri Colony, Loni, Ghaziabad, Uttar Pradesh 201102</p>
+                <p><i class="fa-solid fa-phone"></i> +91 88511 76673</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Vyayamshala Gym. Crafted for High-Performance Growth.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: false, /* Enables animations to trigger every time you scroll up/down */
+            mirror: true
+        });
+    </script>
+</body>
+</html>
